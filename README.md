@@ -61,7 +61,7 @@ npm install
 npm run dev
 ```
 
-Abre <http://localhost:5174>. Para entrar al mostrador usa el botón «Entrar con la cuenta de prueba». En Windows, después de instalar las dependencias, basta con abrir `INICIAR.cmd`.
+Abre <http://localhost:5174>. Para entrar al mostrador usa el botón «Usar la cuenta de prueba». En Windows, después de instalar las dependencias, basta con abrir `INICIAR.cmd`.
 
 **Para ver la actualización en vivo:** abre la guía `4100281734` en una ventana y el mismo paquete en el mostrador en otra. Registra el siguiente paso y mira la primera.
 
