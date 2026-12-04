@@ -1,0 +1,137 @@
+/*
+  Todo sale de la guía de papel: papel de impresora a rayas verdes, tinta azul,
+  resaltador, sello verde y las orillas perforadas de la impresora.
+*/
+:root {
+  --fondo: #bfe0cd;
+  --fondo-claro: #e3f2e9;
+  --papel: #ffffff;
+  --tinta: #1d2b8f;
+  --tinta-media: #45509c;
+  --tinta-suave: #b6b3d8;
+  --mar: #17237a;
+  --tierra: #2f41b3;
+  --carretera: #5d6dd6;
+  --resaltador: #ffe04a;
+  --rojo: #b3122f;
+  --verde: #08694a;
+  --margen: clamp(1.1rem, 4vw, 4rem);
+  --alto-cabecera: 4.5rem;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font: 450 1.05rem/1.5 'Archivo Variable', sans-serif;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+::selection { background: var(--tinta); color: var(--papel); }
+
+.cabecera {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  height: var(--alto-cabecera);
+  padding-inline: var(--margen);
+  pointer-events: none;
+}
+.cabecera a { pointer-events: auto; }
+.logo { font-size: 1.2rem; font-weight: 900; font-stretch: 122%; letter-spacing: -0.02em; white-space: nowrap; text-decoration: none; }
+.cabecera nav { display: flex; gap: 0.35rem; }
+.cabecera nav a { padding: 0.35rem 0.7rem; border-radius: 6px; font-weight: 650; text-decoration: none; }
+.cabecera nav a:hover { text-decoration: underline; }
+.cabecera nav .activo { background: var(--tinta); color: var(--papel); }
+
+.cabecera nav .cuenta {
+  display: inline-block;
+  min-width: 1.5em;
+  margin-left: 0.25rem;
+  padding: 0 0.35em;
+  border-radius: 1em;
+  background: var(--resaltador);
+  color: var(--tinta);
+  font-size: 0.85em;
+  text-align: center;
+}
+/* Las páginas del equipo llevan el azul del mapa arriba */
+.cabecera.equipo { margin-bottom: 1rem; background: var(--mar); color: var(--papel); }
+.equipo nav .activo { background: var(--resaltador); color: var(--tinta); }
+.equipo nav .activo .cuenta { background: var(--tinta); color: var(--papel); }
+.equipo :focus-visible { outline-color: var(--resaltador); }
+
+.empleado { display: flex; align-items: center; gap: 0.9rem; margin-left: auto; }
+.empleado button { padding: 0.3rem 0.2rem; border: 0; background: none; font-weight: 650; text-decoration: underline; text-underline-offset: 0.2em; pointer-events: auto; }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.boton {
+  display: inline-block;
+  padding: 0.65rem 1.15rem;
+  border: 2.5px solid var(--tinta);
+  border-radius: 8px;
+  background: var(--tinta);
+  color: var(--papel);
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.boton:hover:not(:disabled) { background: var(--resaltador); color: var(--tinta); }
+.boton:active:not(:disabled) { translate: 0 2px; }
+.boton:disabled { opacity: 0.5; cursor: default; }
+.boton.grande { padding: 0.9rem 1.6rem; font-size: 1.15rem; }
+.boton.secundario { background: transparent; color: var(--tinta); }
+.boton.secundario:hover:not(:disabled) { background: var(--resaltador); }
+
+/* Papel continuo: los huecos de las orillas dejan ver el fondo */
+.hoja {
+  --orilla: 2.1rem;
+  padding: 1.6rem calc(var(--orilla) + clamp(0.5rem, 1.6vw, 1.4rem)) 1.8rem;
+  background:
+    radial-gradient(circle at center, var(--fondo) 5.5px, transparent 6px) left 0 top 0 / var(--orilla) 1.75rem repeat-y,
+    radial-gradient(circle at center, var(--fondo) 5.5px, transparent 6px) right 0 top 0 / var(--orilla) 1.75rem repeat-y,
+    linear-gradient(to right, transparent calc(var(--orilla) - 1px), var(--tinta-suave) 0 var(--orilla), transparent 0),
+    linear-gradient(to left, transparent calc(var(--orilla) - 1px), var(--tinta-suave) 0 var(--orilla), transparent 0),
+    var(--papel);
+}
+
+/* Casillas con el nombre del dato adentro, como en un formulario impreso */
+.casillero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 2px solid var(--tinta);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.casillero > * { padding: 0.5rem 0.85rem 0.6rem; min-width: 0; box-shadow: 0 0 0 1px var(--tinta); }
+.casillero .ancho { grid-column: 1 / -1; }
+/* Campos escritos dentro de las casillas */
+.casillero label { display: block; }
+.casillero label:focus-within { background: var(--resaltador); }
+.casillero label span { display: block; font-size: 0.88rem; color: var(--tinta-media); }
+.casillero label:focus-within span { color: var(--tinta); }
+.casillero :is(input, select, textarea) { width: 100%; padding: 0.15rem 0; border: 0; background: none; font-weight: 650; outline: none; }
+.casillero textarea { display: block; min-height: 5.2rem; resize: vertical; line-height: 1.45; }
+.casillero ::placeholder { color: var(--tinta-media); font-weight: 450; opacity: 0.75; }
+.casillero dt { font-size: 0.88rem; color: var(--tinta-media); }
+.casillero dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
+
+@media (max-width: 34rem) {
+  .hoja { --orilla: 1.25rem; padding-inline: calc(var(--orilla) + 0.7rem); }
+  .cabecera { gap: 0.5rem; justify-content: space-between; }
+  .logo { font-size: 0.95rem; font-stretch: 112%; }
+  .cabecera nav { gap: 0; }
+  .cabecera nav a { padding-inline: 0.5rem; font-size: 0.98rem; }
+  /* El menú del equipo no cabe en una línea */
+  .cabecera.equipo { flex-wrap: wrap; height: auto; padding-block: 0.8rem; }
+  .cabecera.equipo nav { order: 3; width: 100%; margin-left: -0.5rem; }
+  .empleado span { display: none; }
+}

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+*.log
+*.tsbuildinfo
+# Apuntes personales de estudio
+GUIA_ESTUDIO.md
